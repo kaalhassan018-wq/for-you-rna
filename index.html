@@ -292,12 +292,116 @@ body.letter-active .letter-backdrop {
 }
 
 .medallion img {
+  display: none;
+}
+
+.cake-art {
+  position: relative;
   width: 100%;
   height: 210px;
-  display: block;
-  object-fit: cover;
-  object-position: center 28%;
+  overflow: hidden;
   border: 1px solid #C5A36D55;
+  background:
+    radial-gradient(ellipse at 50% 82%, #D8BD8344 0 8%, transparent 9%),
+    linear-gradient(160deg, #6E4A5A 0, #321C27 58%, #160F13 100%);
+}
+
+.cake-plate {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 172px;
+  height: 22px;
+  transform: translateX(-50%);
+  border: 1px solid #C5A36D;
+  border-radius: 50%;
+  background: #E3C9C5;
+  box-shadow: 0 8px 18px #160B1699;
+}
+
+.cake-body {
+  position: absolute;
+  left: 50%;
+  bottom: 31px;
+  width: 142px;
+  height: 82px;
+  transform: translateX(-50%);
+  border: 1px solid #C5A36D;
+  border-radius: 8px 8px 18px 18px;
+  background:
+    linear-gradient(180deg, #F0DAB0 0 20%, #B77E8E 21% 36%, #E8D0B0 37% 100%);
+  box-shadow: inset 0 8px 12px #FFFDFB55, 0 10px 18px #160B1699;
+}
+
+.cake-body::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 18px;
+  height: 7px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(90deg, #684653 0 9px, #E3C9C5 9px 15px);
+  opacity: .85;
+}
+
+.candles {
+  position: absolute;
+  left: 50%;
+  bottom: 112px;
+  width: 118px;
+  height: 65px;
+  transform: translateX(-50%);
+}
+
+.candle {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 50px;
+  border: 1px solid #C5A36D;
+  border-radius: 3px 3px 1px 1px;
+  background: repeating-linear-gradient(135deg, #FFFDFB 0 5px, #B77E8E 5px 10px);
+}
+
+.candle:nth-child(1) { left: 8px; transform: rotate(-8deg); }
+.candle:nth-child(2) { left: 27px; height: 56px; transform: rotate(-4deg); }
+.candle:nth-child(3) { left: 46px; height: 62px; }
+.candle:nth-child(4) { left: 65px; height: 56px; transform: rotate(4deg); }
+.candle:nth-child(5) { left: 84px; transform: rotate(8deg); }
+
+.candle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  width: 7px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 46% 46%;
+  background: #E9D5A3;
+  box-shadow: 0 0 8px #E9D5A3, 0 0 15px #C5A36D;
+  transform-origin: 50% 100%;
+  animation: candle-flame 1.2s ease-in-out infinite alternate;
+}
+
+.candle:nth-child(2n)::before { animation-delay: -.4s; }
+.candle:nth-child(3n)::before { animation-delay: -.8s; }
+
+.cake-ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 3;
+  transform: translateX(-50%);
+  padding: 4px 13px 3px;
+  border: 1px solid #C5A36D;
+  background: #FFFDFB;
+  color: #684653;
+  font-family: "Great Vibes", cursive;
+  font-size: 26px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .medallion span {
@@ -1135,6 +1239,11 @@ footer {
   50% { opacity: .9; transform: translateY(-18px) scale(1); }
 }
 
+@keyframes candle-flame {
+  0% { transform: translateX(-50%) rotate(-5deg) scale(.9, 1); }
+  100% { transform: translateX(-50%) rotate(5deg) scale(1.05, 1.12); }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
@@ -1440,8 +1549,18 @@ footer {
   <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
   <div class="hero-content">
     <div class="medallion">
-      <img src="RNA.jpg.jpg" alt="Portrait d'Adja Rokhaya Niang">
-      <span>Adja Rokhaya Niang</span>
+      <div class="cake-art" role="img" aria-label="Gâteau d'anniversaire avec bougies pour RNA">
+        <div class="candles" aria-hidden="true">
+          <span class="candle"></span>
+          <span class="candle"></span>
+          <span class="candle"></span>
+          <span class="candle"></span>
+          <span class="candle"></span>
+        </div>
+        <div class="cake-plate" aria-hidden="true"></div>
+        <div class="cake-body" aria-hidden="true"></div>
+      </div>
+      <span class="cake-ribbon">RNA</span>
     </div>
 
     <h1>Pour toi,<br><em>RNA ♡</em></h1>
