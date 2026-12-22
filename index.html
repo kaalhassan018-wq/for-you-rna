@@ -964,21 +964,30 @@ section::after {
   color: var(--pale);
 }
 
+.final-portrait-duel {
+  width: min(620px, 84vw);
+  margin: 14px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(14px) scale(.96);
+  animation: final-copy-in .9s .18s cubic-bezier(.2, .7, .2, 1) both;
+}
+
 .final-photo {
-  width: min(290px, 48vw);
-  height: 210px;
-  margin: 18px auto 0;
-  padding: 7px;
+  min-width: 0;
+  height: 188px;
+  margin: 0;
+  padding: 6px;
   border: 1px solid #C5A36D;
   outline: 1px solid #C5A36D55;
-  outline-offset: -12px;
+  outline-offset: -10px;
   background: #FFFDF8;
   box-shadow:
     0 18px 45px #160B1699,
     0 0 22px #C5A36D18;
-  opacity: 0;
-  transform: translateY(14px) scale(.96);
-  animation: final-copy-in .9s .18s cubic-bezier(.2, .7, .2, 1) both;
 }
 
 .final-photo img {
@@ -986,8 +995,40 @@ section::after {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center 34%;
   filter: saturate(.82) contrast(.96);
+}
+
+.final-photo--child img {
+  object-position: center 28%;
+}
+
+.final-photo--grown img {
+  object-position: center 34%;
+}
+
+.final-photo-label {
+  display: block;
+  margin-top: 6px;
+  font-family: "Great Vibes", "Pinyon Script", cursive;
+  font-size: 26px;
+  color: #E9D5A3;
+  text-align: center;
+  line-height: 1;
+}
+
+.final-vs {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #C5A36D88;
+  border-radius: 50%;
+  color: #E9D5A3;
+  background: #321C27;
+  box-shadow: 0 0 18px #C5A36D22;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  letter-spacing: 2px;
 }
 
 .final-wish {
@@ -1298,10 +1339,26 @@ footer {
     gap: 19px;
   }
 
+  .final-portrait-duel {
+    width: min(330px, calc(100vw - 28px));
+    grid-template-columns: 1fr 42px 1fr;
+    gap: 5px;
+    margin-top: 10px;
+  }
+
   .final-photo {
-    width: min(210px, 58vw);
-    height: 150px;
-    margin-top: 14px;
+    height: 118px;
+  }
+
+  .final-vs {
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+  }
+
+  .final-photo-label {
+    margin-top: 4px;
+    font-size: 20px;
   }
 
   .final-wish {
@@ -1552,9 +1609,17 @@ footer {
 
     <div class="final-reveal" id="finalReveal" aria-live="polite" hidden>
       <h2 id="finalTitle" tabindex="-1">Joyeux anniversaire,<br><span>RNA ♡</span></h2>
-      <figure class="final-photo">
-        <img src="RNA-finale.jpg.png" alt="Adja Rokhaya Niang prenant la parole">
-      </figure>
+      <div class="final-portrait-duel" aria-label="Deux étapes de RNA : toi contre toi-même">
+        <figure class="final-photo final-photo--child">
+          <img src="RNA.jpg.jpg" alt="Adja Rokhaya Niang enfant">
+          <figcaption class="final-photo-label">YOU</figcaption>
+        </figure>
+        <div class="final-vs" aria-hidden="true">VS</div>
+        <figure class="final-photo final-photo--grown">
+          <img src="RNA-finale.jpg.png" alt="Adja Rokhaya Niang aujourd'hui">
+          <figcaption class="final-photo-label">YOU</figcaption>
+        </figure>
+      </div>
       <p class="final-wish">
         Ne cherche jamais à ressembler aux autres pour avancer.<br>
         Garde ta force, ta douceur et cette manière bien à toi d’être.<br>
