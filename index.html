@@ -11,6 +11,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600&family=Great+Vibes&family=Pinyon+Script&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
 
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
 <style>
 :root {
   --dark: #382632;
@@ -228,10 +236,12 @@ body.letter-active .letter-backdrop {
   flex-direction: column;
   align-items: center;
   padding: 42px 28px;
-  border: 1px solid #C5A36D65;
-  outline: 1px solid #C5A36D25;
-  outline-offset: 7px;
-  background: linear-gradient(145deg, #FFFDFB08, transparent 70%);
+  border: 1px solid #C5A36D78;
+  outline: 1px solid #C5A36D38;
+  outline-offset: 8px;
+  background:
+    radial-gradient(circle at 50% 16%, #C5A36D12, transparent 32%),
+    linear-gradient(145deg, #FFFDFB08, transparent 70%);
 }
 
 .hero-content::before {
@@ -264,8 +274,8 @@ body.letter-active .letter-backdrop {
 .medallion {
   width: 230px;
   height: 266px;
-  border: 1px solid var(--gold);
-  border-radius: 4px;
+  border: 1px solid #C5A36DBF;
+  border-radius: 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -273,12 +283,11 @@ body.letter-active .letter-backdrop {
   position: relative;
   margin: 10px auto 24px;
   padding: 9px 9px 0;
-  background: #FFFDFB;
+  background: #FFFDF8;
   box-shadow:
-    0 18px 45px #160B161F,
-    0 0 0 5px #C5A36D16,
-    0 0 0 6px #C5A36D55,
-    0 0 28px #C5A36D18;
+    0 16px 38px #160B1626,
+    0 0 0 5px #C5A36D12,
+    0 0 0 6px #C5A36D55;
   animation: float 5s ease-in-out infinite;
 }
 
@@ -286,9 +295,22 @@ body.letter-active .letter-backdrop {
   content: "";
   position: absolute;
   inset: 5px;
-  border: 1px solid #C5A36D66;
-  border-radius: 2px;
+  border: 1px solid #C5A36D55;
+  border-radius: 1px;
   pointer-events: none;
+}
+
+.medallion::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 31px;
+  z-index: 5;
+  width: 34px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #C5A36D, transparent);
+  box-shadow: 0 0 0 3px #FFFDF8;
 }
 
 .medallion img {
@@ -300,11 +322,129 @@ body.letter-active .letter-backdrop {
   width: 100%;
   height: 210px;
   overflow: hidden;
-  border: 1px solid #C5A36D55;
+  border: 1px solid #C5A36D66;
   background:
-    radial-gradient(ellipse at 50% 82%, #D8BD8344 0 8%, transparent 9%),
-    linear-gradient(160deg, #6E4A5A 0, #321C27 58%, #160F13 100%);
+    radial-gradient(ellipse at 50% 84%, #D8BD8327 0 8%, transparent 9%),
+    linear-gradient(160deg, #684653 0, #382632 58%, #241720 100%);
 }
+
+#heroCakeCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.medallion-birthday {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 4;
+  width: 204px;
+  height: 34px;
+  transform: translateX(-50%) rotate(-4deg);
+  pointer-events: none;
+  color: #783F50;
+  font-family: "Great Vibes", "Pinyon Script", cursive;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #FFFDFB, 0 1px 5px #783F5040;
+}
+
+.medallion-greeting {
+  position: absolute;
+  top: 216px;
+  left: 50%;
+  z-index: 8;
+  display: block;
+  width: 210px;
+  transform: translateX(-50%);
+  color: #783F50 !important;
+  font-family: "Great Vibes", "Pinyon Script", cursive !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  letter-spacing: .01em !important;
+  line-height: 1 !important;
+  text-align: center;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  text-shadow: 0 1px 0 #FFFDFB, 0 1px 5px #783F5040;
+}
+
+.medallion-birthday::before {
+  content: "Happy Birthday, RNA";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  text-transform: none;
+}
+
+.medallion-birthday span {
+  display: none;
+}
+
+.medallion-birthday span:nth-child(1) { transform: rotate(-48deg) translateX(-50%); }
+.medallion-birthday span:nth-child(2) { transform: rotate(-40deg) translateX(-50%); }
+.medallion-birthday span:nth-child(3) { transform: rotate(-32deg) translateX(-50%); }
+.medallion-birthday span:nth-child(4) { transform: rotate(-24deg) translateX(-50%); }
+.medallion-birthday span:nth-child(5) { transform: rotate(-16deg) translateX(-50%); }
+.medallion-birthday span:nth-child(6) { transform: rotate(-8deg) translateX(-50%); }
+.medallion-birthday span:nth-child(7) { transform: rotate(0deg) translateX(-50%); }
+.medallion-birthday span:nth-child(8) { transform: rotate(8deg) translateX(-50%); }
+.medallion-birthday span:nth-child(9) { transform: rotate(16deg) translateX(-50%); }
+.medallion-birthday span:nth-child(10) { transform: rotate(24deg) translateX(-50%); }
+.medallion-birthday span:nth-child(11) { transform: rotate(32deg) translateX(-50%); }
+.medallion-birthday span:nth-child(12) { transform: rotate(40deg) translateX(-50%); }
+.medallion-birthday span:nth-child(13) { transform: rotate(48deg) translateX(-50%); }
+
+.medallion-balloons {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  gap: 12px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.medallion-balloon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 34px;
+  border: 1px solid #C9A46B;
+  border-radius: 50% 50% 46% 46%;
+  color: #FFF8F4;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  line-height: 1;
+  text-shadow: 0 1px 2px #4A263180;
+  box-shadow: inset -5px -5px 10px #4A263130, 0 4px 8px #4A263125;
+}
+
+.medallion-balloon::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  width: 1px;
+  height: 40px;
+  background: #C9A46B;
+  transform: rotate(var(--string-angle));
+  transform-origin: top;
+}
+
+.medallion-balloon--one { background: #783F50; --string-angle: -8deg; }
+.medallion-balloon--eight { background: #C9A46B; --string-angle: 8deg; }
 
 .cake-plate {
   position: absolute;
@@ -391,17 +531,20 @@ body.letter-active .letter-backdrop {
 .cake-ribbon {
   position: absolute;
   left: 50%;
-  bottom: 8px;
-  z-index: 3;
+  bottom: 9px;
+  z-index: 6;
   transform: translateX(-50%);
-  padding: 4px 13px 3px;
+  min-width: 64px;
+  padding: 5px 13px 4px;
   border: 1px solid #C5A36D;
   background: #FFFDFB;
   color: #684653;
-  font-family: "Great Vibes", cursive;
-  font-size: 26px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
   line-height: 1;
   white-space: nowrap;
+  letter-spacing: 4px;
+  text-indent: 4px;
 }
 
 .medallion span {
@@ -578,9 +721,12 @@ section::after {
 .envelope-back {
   inset: 0;
   border: 1px solid #C5A36D;
-  border-radius: 4px;
-  background: linear-gradient(145deg, #EBD8D5, #E3C9C5 62%, #DABCB9);
-  box-shadow: 0 18px 45px #38263220;
+  border-radius: 5px;
+  background:
+    radial-gradient(circle at 18% 20%, #FFFDFB38 0 1px, transparent 2px),
+    linear-gradient(145deg, #EBD8D5, #E3C9C5 62%, #DABCB9);
+  background-size: 17px 17px, auto;
+  box-shadow: 0 20px 48px #38263226;
 }
 
 .envelope-paper-peek {
@@ -600,7 +746,9 @@ section::after {
   left: 0;
   right: 0;
   height: 61%;
-  background: linear-gradient(145deg, #EBD8D5, #DAB9B6);
+  background:
+    linear-gradient(30deg, transparent 49.5%, #C5A36D22 50%, transparent 50.5%),
+    linear-gradient(145deg, #EBD8D5, #DAB9B6);
   clip-path: polygon(0 0, 100% 0, 50% 74%);
   transform-origin: center top;
   backface-visibility: hidden;
@@ -610,7 +758,9 @@ section::after {
 
 .envelope-front {
   inset: 0;
-  background: linear-gradient(145deg, #E8D1CE, #DDBFBC);
+  background:
+    linear-gradient(145deg, #FFFDFB12, transparent 38%),
+    linear-gradient(145deg, #E8D1CE, #DDBFBC);
   clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
   z-index: 3;
 }
@@ -709,20 +859,22 @@ section::after {
   padding: clamp(35px, 6vw, 55px) clamp(24px, 6vw, 55px)
     clamp(30px, 6vw, 55px) clamp(45px, 8vw, 70px);
   background:
-    radial-gradient(ellipse at 18% 8%, #6A3C2422, transparent 27%),
-    radial-gradient(ellipse at 86% 88%, #7A563026, transparent 31%),
-    repeating-linear-gradient(4deg, #ffffff12 0 1px, transparent 1px 5px),
-    repeating-linear-gradient(92deg, #8A674010 0 1px, transparent 1px 7px),
-    #F6EEDC;
+    radial-gradient(circle at 14% 18%, #8A674012 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 72%, #8A67400E 0 1px, transparent 2px),
+    radial-gradient(ellipse at 18% 8%, #6A3C2418, transparent 27%),
+    radial-gradient(ellipse at 86% 88%, #7A563024, transparent 31%),
+    repeating-linear-gradient(4deg, #ffffff18 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(92deg, #8A67400C 0 1px, transparent 1px 7px),
+    #F7F0DE;
   border: 1px solid #B79A67;
-  outline: 1px solid #B79A6755;
-  outline-offset: -7px;
+  outline: 1px solid #C5A36D55;
+  outline-offset: -8px;
   isolation: isolate;
   box-shadow:
-    0 24px 70px #160B1659,
-    inset 0 0 34px #8A674018,
-    inset 0 0 0 5px #F6EEDC,
-    inset 0 0 0 6px #B79A6748;
+    0 28px 80px #160B164A,
+    inset 0 0 38px #8A674020,
+    inset 0 0 0 5px #F7F0DE,
+    inset 0 0 0 6px #B79A6742;
   border-radius: 2px;
   transform-origin: center top;
   backface-visibility: hidden;
@@ -868,13 +1020,15 @@ section::after {
 }
 
 .letter h3 {
-  font-family: "Pinyon Script", "Great Vibes", "Tangerine", cursive;
-  font-size: 68px;
+  font-family: "Pinyon Script", "Great Vibes", cursive;
+  font-size: 58px;
+  font-weight: 400;
+  letter-spacing: 0;
   color: #4A322C;
   width: fit-content;
   padding-bottom: 10px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid #B79A6770;
+  margin: 2px 0 26px;
+  border-bottom: 1px solid #B79A67AA;
   position: relative;
 }
 
@@ -904,10 +1058,48 @@ section::after {
 .letter p {
   font-family: "EB Garamond", serif;
   font-size: 19px;
-  line-height: 1.92;
+  line-height: 1.82;
   margin-bottom: 22px;
   color: #4A332F;
 }
+
+.letter-content > p:first-of-type::first-letter {
+  float: left;
+  margin: 8px 8px 0 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 64px;
+  line-height: .72;
+  color: #684653;
+  text-shadow: 0 1px 0 #C5A36D55;
+}
+
+.letter-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -28px;
+  width: 8px;
+  background: linear-gradient(90deg, #80556B, #B77E8E 48%, #80556B);
+  opacity: .58;
+  box-shadow: 2px 0 5px #38263212;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.letter-ribbon::before,
+.letter-ribbon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 22px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: #956279;
+  clip-path: polygon(0 0, 100% 0, 76% 100%, 50% 72%, 24% 100%);
+}
+
+.letter-ribbon::before { top: 0; }
+.letter-ribbon::after { bottom: 0; transform: translateX(-50%) rotate(180deg); }
 
 .letter p:nth-of-type(2) {
   font-size: 20px;
@@ -921,8 +1113,9 @@ section::after {
 }
 
 .letter .signature {
-  font-family: "Pinyon Script", "Great Vibes", "Tangerine", cursive;
-  font-size: 62px !important;
+  font-family: "Pinyon Script", "Great Vibes", cursive;
+  font-size: 52px !important;
+  font-weight: 400;
   color: #684653;
   margin-top: 24px;
   text-align: right;
@@ -936,14 +1129,16 @@ section::after {
   border: 1px solid #684653;
   color: #FFFDFB;
   padding: 9px 20px;
-  border-radius: 2px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background .25s ease, color .25s ease;
+  transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 
 .close-letter:hover {
   background: #382632;
   color: #FFFDFB;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #38263222;
 }
 
 .letter-wax {
@@ -964,14 +1159,58 @@ section::after {
 }
 
 .quote {
+  position: relative;
+  max-width: 760px;
+  margin: 55px auto 35px;
+  padding: 28px 34px 24px;
   text-align: center;
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(27px, 5vw, 39px);
+  color: #684653;
+  font-family: "EB Garamond", serif;
+  font-size: clamp(24px, 3.8vw, 38px);
   font-style: italic;
-  color: var(--rose);
-  max-width: 700px;
-  margin: 35px auto;
-  line-height: 1.4;
+  line-height: 1.38;
+}
+
+.quote::before,
+.quote::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: min(280px, 62%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #C5A36D99, transparent);
+}
+
+.quote::before { top: 0; }
+.quote::after { bottom: 0; }
+
+.quote-opening {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Pinyon Script", "Great Vibes", cursive;
+  font-size: 1.12em;
+  font-style: normal;
+  line-height: 1.16;
+  color: #684653;
+}
+
+.quote-name {
+  color: #382632;
+  font-size: 1.46em;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.quote-rest {
+  display: block;
+  max-width: 650px;
+  margin: 0 auto;
+  font-family: "EB Garamond", serif;
+  font-size: .76em;
+  font-style: italic;
+  line-height: 1.5;
+  color: #684653;
 }
 
 .wishes-section {
@@ -989,13 +1228,16 @@ section::after {
   background: var(--white);
   padding: 18px 22px;
   border-left: 2px solid var(--gold);
+  border-radius: 0 3px 3px 0;
   font-size: 19px;
   line-height: 1.5;
-  transition: .3s;
+  box-shadow: 0 8px 24px #38263208;
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .wish:hover {
   transform: translateX(5px);
+  box-shadow: 0 12px 28px #38263212;
 }
 
 .wish::before {
@@ -1015,8 +1257,16 @@ section::after {
 .trait {
   background: var(--white);
   padding: 24px;
-  border-top: 1px solid #C5A36D;
-  box-shadow: 0 12px 35px #3826320D;
+  border: 1px solid #C5A36D55;
+  border-radius: 3px;
+  box-shadow: 0 12px 35px #3826320D, inset 0 3px 0 #C5A36D38;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.trait:hover {
+  transform: translateY(-4px);
+  border-color: #C5A36D99;
+  box-shadow: 0 18px 38px #38263212, inset 0 3px 0 #C5A36D55;
 }
 
 .trait h3 {
@@ -1179,11 +1429,18 @@ section::after {
   padding: 6px;
   border: 1px solid #C5A36D;
   outline: 1px solid #C5A36D55;
-  outline-offset: -10px;
+  outline-offset: -9px;
   background: #FFFDF8;
+  border-radius: 2px;
   box-shadow:
-    0 18px 45px #160B1699,
-    0 0 22px #C5A36D18;
+    0 18px 45px #160B1680,
+    0 0 22px #C5A36D22;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.final-photo:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 52px #160B168f, 0 0 24px #C5A36D2e;
 }
 
 .final-photo img {
@@ -1191,7 +1448,7 @@ section::after {
   height: 100%;
   display: block;
   object-fit: cover;
-  filter: saturate(.82) contrast(.96);
+  filter: saturate(.78) contrast(.98) sepia(.04);
 }
 
 .final-photo--child img {
@@ -1485,9 +1742,10 @@ footer {
   }
 
   .wishes-section .quote {
-    margin-top: 16px !important;
-    font-size: 18px;
-    line-height: 1.28;
+    margin-top: 28px !important;
+    padding: 22px 8px 18px;
+    font-size: clamp(23px, 7vw, 29px);
+    line-height: 1.32;
   }
 
   .envelope {
@@ -1511,7 +1769,18 @@ footer {
   }
 
   .letter h3 {
-    font-size: 56px;
+    font-size: 52px;
+  }
+
+  .letter-ribbon {
+    left: -24px;
+    width: 6px;
+  }
+
+  .letter-ribbon::before,
+  .letter-ribbon::after {
+    width: 18px;
+    height: 12px;
   }
 
   .letter-content::before,
@@ -1620,6 +1889,149 @@ footer {
     animation-delay: 0s !important;
   }
 }
+
+/* Palette Bordeaux & rose champagne — pages intermédiaires uniquement */
+.letter-section,
+.meeting,
+.birthday-cake-section {
+  background: #F4E5E4;
+  color: #4A2631;
+}
+
+.wishes-section {
+  background: #D5AEB4;
+  color: #4A2631;
+}
+
+.letter-section:nth-of-type(2),
+.wishes-section:nth-of-type(4) {
+  background: #F8EEEC;
+}
+
+.letter-section .section-label,
+.meeting .section-label,
+.wishes-section .section-label,
+.birthday-cake-section .section-label {
+  color: #783F50;
+}
+
+.letter-section .section-title,
+.meeting .section-title,
+.wishes-section .section-title,
+.birthday-cake-section .section-title,
+.trait h3 {
+  color: #783F50;
+}
+
+.letter-section .section-intro,
+.meeting-text,
+.wishes-section .section-intro,
+.quote-rest {
+  color: #4A2631;
+}
+
+.trait,
+.wish {
+  background: #FBF5F3;
+  border-color: #C9A46B88;
+  color: #4A2631;
+}
+
+.trait {
+  box-shadow: 0 12px 35px #783F5010, inset 0 3px 0 #C9A46B55;
+}
+
+.wish {
+  border-left-color: #C9A46B;
+  box-shadow: 0 8px 24px #783F500D;
+}
+
+.meeting-text {
+  border-left-color: #C9A46B;
+  border-right-color: #C9A46B;
+}
+
+.quote,
+.quote-opening {
+  color: #783F50;
+}
+
+.quote-name {
+  color: #4A2631;
+}
+
+/* La page "Sur ton chemin" est retirée de la navigation. */
+#chemin {
+  display: none !important;
+}
+
+#qualites {
+  display: none !important;
+}
+
+#rencontre .section-label,
+#rencontre .section-title {
+  display: none !important;
+}
+
+#celebrationEffects {
+  position: fixed;
+  inset: 0;
+  z-index: 360;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+body.celebration-active #celebrationEffects {
+  opacity: 1;
+}
+
+.celebration-petal,
+.celebration-spark {
+  position: absolute;
+  left: var(--x);
+  top: -12vh;
+  display: block;
+  color: var(--petal-color);
+  font-family: "Cormorant Garamond", serif;
+  font-size: var(--size);
+  line-height: 1;
+  text-shadow: 0 0 12px #FFFDFB, 0 2px 12px #783F5040;
+  animation: celebration-fall var(--duration) var(--delay) cubic-bezier(.2, .65, .25, 1) forwards;
+}
+
+.celebration-spark {
+  font-family: serif;
+  text-shadow: 0 0 16px #FFF2B0, 0 0 4px #C9A46B;
+  animation-name: celebration-sparkle;
+}
+
+@keyframes celebration-fall {
+  0% { opacity: 0; transform: translate3d(0, -8vh, 0) rotate(0deg) scale(.45); }
+  12% { opacity: 1; }
+  55% { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 118vh, 0) rotate(var(--spin)) scale(1.15); }
+}
+
+@keyframes celebration-sparkle {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.2) rotate(0); }
+  22% { opacity: 1; transform: translate3d(var(--drift), 28vh, 0) scale(1.2) rotate(80deg); }
+  100% { opacity: 0; transform: translate3d(calc(var(--drift) * -1), 90vh, 0) scale(.2) rotate(180deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #celebrationEffects { opacity: 1; }
+  .celebration-petal,
+  .celebration-spark {
+    top: var(--y);
+    opacity: .8;
+    animation: none;
+    transform: rotate(var(--spin));
+  }
+}
+
 </style>
 </head>
 
@@ -1628,6 +2040,7 @@ footer {
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="letter-backdrop" id="letterBackdrop" aria-hidden="true"></div>
+<div id="celebrationEffects" aria-hidden="true"></div>
 <div class="site-frame" aria-hidden="true">
     <svg class="floral-corner floral-corner--tl" viewBox="0 0 180 180">
       <path d="M8 172C10 92 44 42 112 16" />
@@ -1651,15 +2064,11 @@ footer {
   <div class="hero-content">
     <div class="medallion">
       <div class="cake-art" role="img" aria-label="Gâteau d'anniversaire avec bougies pour RNA">
-        <div class="candles" aria-hidden="true">
-          <span class="candle"></span>
-          <span class="candle"></span>
-          <span class="candle"></span>
-          <span class="candle"></span>
-          <span class="candle"></span>
+        <canvas id="heroCakeCanvas" aria-hidden="true"></canvas>
+        <div class="medallion-birthday" aria-hidden="true">
+          <span>H</span><span>A</span><span>P</span><span>P</span><span>Y</span><span>B</span><span>I</span><span>R</span><span>T</span><span>H</span><span>D</span><span>A</span><span>Y</span>
         </div>
-        <div class="cake-plate" aria-hidden="true"></div>
-        <div class="cake-body" aria-hidden="true"></div>
+        <span class="medallion-greeting">Happy Birthday, RNA</span>
       </div>
       <span class="cake-ribbon">RNA</span>
     </div>
@@ -1698,8 +2107,10 @@ footer {
         </span>
       </button>
 
-      <article class="letter" id="letter" aria-labelledby="letterTitle" hidden>
+      <article class="letter" id="letter" role="dialog" aria-modal="true"
+               aria-labelledby="letterTitle" tabindex="-1" hidden>
         <div class="letter-content">
+          <span class="letter-ribbon" aria-hidden="true"></span>
           <h3 id="letterTitle">Ma chère RNA,</h3>
 
           <p>
@@ -1851,10 +2262,9 @@ footer {
       </div>
     </div>
 
-    <p class="quote" style="margin-top:55px">
-      Je te souhaite tout le bonheur que tu mérites, RNA.
-      Pas seulement pour les célébrations du 24 décembre,
-      mais pour tous les jours que ta belle personnalité illumine.
+    <p class="quote">
+      <span class="quote-opening">Je te souhaite tout le bonheur que tu mérites, <span class="quote-name">RNA</span>.</span>
+      <span class="quote-rest">Pas seulement pour les célébrations du 24 décembre, mais pour tous les jours que ta belle personnalité illumine.</span>
     </p>
   </div>
 </section>
@@ -1885,8 +2295,7 @@ footer {
         </figure>
       </div>
       <p class="final-wish">
-        La seule personne que tu dois chercher à dépasser, c’est celle que tu étais hier.
-        Continue d’avancer, de grandir et de devenir une version de toi-même dont tu seras fière.
+        « Continue de grandir, d'apprendre et de te découvrir. Accueille chaque étape de ton parcours comme une occasion de te rapprocher de la personne que tu rêves de devenir. Garde tes ambitions, cultive tes qualités et n'oublie jamais que tu as encore tant de belles choses à accomplir. »
       </p>
       <p class="final-signature">Avec affection, Al Hassan Ka ♡</p>
     </div>
@@ -1909,8 +2318,10 @@ const finalButton = document.getElementById("wishButton");
 const finalReveal = document.getElementById("finalReveal");
 const finalTitle = document.getElementById("finalTitle");
 const finalEffects = document.getElementById("finalEffects");
+const celebrationEffects = document.getElementById("celebrationEffects");
 const letterHome = letter.parentElement;
 let finalRevealStarted = false;
+let celebrationStarted = false;
 
 function toggleLetter(forceClose = false) {
   if (envelope.disabled) return;
@@ -1932,6 +2343,7 @@ function toggleLetter(forceClose = false) {
       envelopeWrap.classList.add("is-open");
       envelope.disabled = false;
       envelopeCopy.textContent = "La lettre est ouverte · cliquer pour la refermer";
+      letter.focus({ preventScroll: true });
     } else {
       const finishOpening = () => {
         if (!letter.classList.contains("is-opening")) return;
@@ -1941,13 +2353,16 @@ function toggleLetter(forceClose = false) {
         envelopeWrap.classList.add("is-open");
         envelope.disabled = false;
         envelopeCopy.textContent = "La lettre est ouverte · cliquer pour la refermer";
+        letter.focus({ preventScroll: true });
       };
 
-      letter.addEventListener("animationend", (event) => {
+      const handleOpeningEnd = (event) => {
         if (event.target === letter && event.animationName === "letter-center-extract") {
+          letter.removeEventListener("animationend", handleOpeningEnd);
           finishOpening();
         }
-      }, { once: true });
+      };
+      letter.addEventListener("animationend", handleOpeningEnd);
       letter.classList.add("is-opening");
       envelopeWrap.classList.add("is-opening");
       setTimeout(finishOpening, 1450);
@@ -1983,12 +2398,15 @@ function toggleLetter(forceClose = false) {
     envelope.disabled = false;
     envelope.focus();
   } else {
-    letter.addEventListener("animationend", (event) => {
+    letter.classList.remove("is-open", "is-opening");
+    letter.classList.add("is-closing");
+    const handleClosingEnd = (event) => {
       if (event.target === letter && event.animationName === "letter-center-retract") {
+        letter.removeEventListener("animationend", handleClosingEnd);
         finishClosing();
       }
-    }, { once: true });
-    letter.classList.add("is-closing");
+    };
+    letter.addEventListener("animationend", handleClosingEnd);
     envelopeWrap.classList.remove("is-open", "is-opening");
     envelopeWrap.classList.add("is-closing");
     setTimeout(finishClosing, 750);
@@ -2008,9 +2426,33 @@ letterBackdrop.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !letter.hidden) {
+  if (letter.hidden) return;
+
+  if (event.key === "Escape") {
     toggleLetter(true);
-    envelope.focus();
+    return;
+  }
+
+  if (event.key === "Tab") {
+    const focusable = Array.from(letter.querySelectorAll(
+      'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+    )).filter(element => !element.hidden);
+
+    if (!focusable.length) {
+      event.preventDefault();
+      letter.focus({ preventScroll: true });
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === letter)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 });
 
@@ -2103,6 +2545,7 @@ function revealFinalSurprise() {
   finalButton.setAttribute("aria-expanded", "true");
   finalReveal.hidden = false;
   finalEffects.replaceChildren();
+  launchCelebration();
 
   const particleCounts = staticEffects
     ? { star: 8, glow: 4, flower: 4, confetti: 0 }
@@ -2132,7 +2575,174 @@ function revealFinalSurprise() {
   }
 }
 
+function launchCelebration() {
+  if (celebrationStarted || !celebrationEffects) return;
+  celebrationStarted = true;
+  celebrationEffects.replaceChildren();
+  document.body.classList.add("celebration-active");
+
+  const reduced = reducedMotion.matches;
+  const flowers = ["✿", "❀", "✽", "❁", "♡"];
+  const sparks = ["✦", "✧", "⋆"];
+  const count = reduced ? 24 : 86;
+  const colors = ["#783F50", "#C9A46B", "#D5AEB4", "#FFF8F4"];
+
+  for (let index = 0; index < count; index++) {
+    const particle = document.createElement("span");
+    const isSpark = index % 5 === 0;
+    particle.className = isSpark ? "celebration-spark" : "celebration-petal";
+    particle.textContent = isSpark ? sparks[index % sparks.length] : flowers[index % flowers.length];
+    particle.style.setProperty("--x", `${Math.random() * 100}%`);
+    particle.style.setProperty("--y", `${12 + Math.random() * 70}%`);
+    particle.style.setProperty("--size", `${isSpark ? 16 + Math.random() * 17 : 18 + Math.random() * 22}px`);
+    particle.style.setProperty("--drift", `${(Math.random() - .5) * 180}px`);
+    particle.style.setProperty("--spin", `${Math.random() * 720 - 360}deg`);
+    particle.style.setProperty("--delay", `${Math.random() * .9}s`);
+    particle.style.setProperty("--duration", `${reduced ? 0 : 5.5 + Math.random() * 4}s`);
+    particle.style.setProperty("--petal-color", colors[index % colors.length]);
+    celebrationEffects.appendChild(particle);
+  }
+
+  if (!reduced) {
+    setTimeout(() => {
+      document.body.classList.remove("celebration-active");
+      celebrationEffects.replaceChildren();
+    }, 10500);
+  }
+}
+
 finalButton.addEventListener("click", revealFinalSurprise);
+
+// Gâteau 3D : rendu Three.js autonome, chargé uniquement lorsque la scène entre dans le viewport.
+const heroCakeCanvas = document.getElementById("heroCakeCanvas");
+const heroCakeStage = document.querySelector(".cake-art");
+document.getElementById("chemin")?.remove();
+document.getElementById("qualites")?.remove();
+const rencontreHeadings = document.querySelector("#rencontre");
+rencontreHeadings?.querySelector(".section-label")?.remove();
+rencontreHeadings?.querySelector(".section-title")?.remove();
+
+async function initCakeScene(targetCanvas, targetStage) {
+  if (!targetCanvas || !targetStage || targetStage.dataset.loaded) return;
+  targetStage.dataset.loaded = "true";
+  const isHeroScene = targetCanvas.id === "heroCakeCanvas";
+
+  try {
+    const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#EAD0D2");
+    const camera = new THREE.PerspectiveCamera(isHeroScene ? 38 : 31, 1, .1, 100);
+    camera.position.set(0, isHeroScene ? 2.65 : 2.4, isHeroScene ? 9.2 : 8.6);
+
+    const renderer = new THREE.WebGLRenderer({ canvas: targetCanvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+
+    const rose = new THREE.MeshPhysicalMaterial({ color: "#D5AEB4", roughness: .34, metalness: .04, clearcoat: .25, clearcoatRoughness: .2 });
+    const ivory = new THREE.MeshPhysicalMaterial({ color: "#FFF8F4", roughness: .3, clearcoat: .35 });
+    const burgundy = new THREE.MeshPhysicalMaterial({ color: "#783F50", roughness: .3, clearcoat: .22 });
+    const gold = new THREE.MeshPhysicalMaterial({ color: "#C9A46B", roughness: .22, metalness: .78 });
+    const darkGold = new THREE.MeshPhysicalMaterial({ color: "#8F6A3E", roughness: .27, metalness: .65 });
+
+    scene.add(new THREE.HemisphereLight("#FFF7F3", "#783F50", 2.1));
+    const key = new THREE.SpotLight("#FFF3E5", 8, 20, Math.PI / 5, .55, 1.2);
+    key.position.set(4, 7, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); scene.add(key);
+    const fill = new THREE.PointLight("#D5AEB4", 3, 10); fill.position.set(-4, 2, 3); scene.add(fill);
+    const warm = new THREE.PointLight("#C9A46B", 2.5, 7); warm.position.set(0, 4.2, 2); scene.add(warm);
+
+    const cake = new THREE.Group();
+    cake.position.y = isHeroScene ? -1.15 : -.55;
+    cake.scale.setScalar(1);
+    scene.add(cake);
+
+    function cylinder(radius, height, y, material, radialSegments = 64) {
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.02, height, radialSegments), material);
+      mesh.position.y = y; mesh.castShadow = true; mesh.receiveShadow = true; cake.add(mesh); return mesh;
+    }
+    function torus(radius, tube, y, material) {
+      const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 16, 64), material);
+      mesh.rotation.x = Math.PI / 2; mesh.position.y = y; mesh.castShadow = true; cake.add(mesh); return mesh;
+    }
+
+    cylinder(2.18, .18, -.02, gold);
+    cylinder(1.95, .42, .25, ivory);
+    cylinder(1.72, 1.12, .98, rose);
+    torus(1.69, .075, .45, burgundy); torus(1.69, .07, 1.48, gold);
+    cylinder(1.42, .36, 1.72, ivory);
+    cylinder(1.23, .82, 2.28, rose);
+    torus(1.20, .065, 1.9, burgundy); torus(1.20, .06, 2.66, gold);
+    cylinder(.92, .30, 2.91, ivory);
+    cylinder(.77, .58, 3.31, rose);
+    torus(.75, .055, 3.04, gold);
+
+    for (let index = 0; index < 10; index++) {
+      const angle = index / 10 * Math.PI * 2;
+      const pearl = new THREE.Mesh(new THREE.SphereGeometry(.075, 16, 12), index % 2 ? gold : burgundy);
+      pearl.position.set(Math.cos(angle) * 1.76, .48, Math.sin(angle) * 1.76); pearl.castShadow = true; cake.add(pearl);
+    }
+
+    [-.34, .34].forEach((x, index) => {
+      const candle = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .86, 24), ivory);
+      candle.position.set(x, 3.92, .08); candle.castShadow = true; cake.add(candle);
+      const stripe = new THREE.Mesh(new THREE.TorusGeometry(.111, .018, 8, 24), index ? burgundy : gold);
+      stripe.rotation.x = Math.PI / 2; stripe.position.set(x, 3.92, .08); cake.add(stripe);
+      if (index === 0) {
+        const one = new THREE.Mesh(new THREE.BoxGeometry(.12, .72, .12), burgundy);
+        one.position.set(x, 4.78, .08); one.castShadow = true; cake.add(one);
+        const oneBase = new THREE.Mesh(new THREE.BoxGeometry(.28, .08, .14), burgundy);
+        oneBase.position.set(x, 4.43, .08); oneBase.castShadow = true; cake.add(oneBase);
+      } else {
+        [4.68, 4.94].forEach((y) => {
+          const eight = new THREE.Mesh(new THREE.TorusGeometry(.15, .045, 12, 24), gold);
+          eight.position.set(x, y, .08); eight.castShadow = true; cake.add(eight);
+        });
+      }
+      const wick = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, .18, 10), darkGold);
+      wick.position.set(x, 5.25, .08); cake.add(wick);
+      const flame = new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 12), new THREE.MeshBasicMaterial({ color: "#FFD78A" }));
+      flame.scale.set(.72, 1.7, .72); flame.position.set(x, 5.46, .08); flame.userData.phase = index * 1.7; cake.add(flame);
+    });
+
+    const particleGeometry = new THREE.BufferGeometry();
+    const particlePositions = new Float32Array(120 * 3);
+    for (let index = 0; index < 120; index++) {
+      particlePositions[index * 3] = (Math.random() - .5) * 6;
+      particlePositions[index * 3 + 1] = Math.random() * 4.8 - .2;
+      particlePositions[index * 3 + 2] = (Math.random() - .5) * 3;
+    }
+    particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+    const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: "#C9A46B", size: .035, transparent: true, opacity: .8 }));
+    scene.add(particles);
+
+    function resize() {
+      const width = targetCanvas.clientWidth || 1; const height = targetCanvas.clientHeight || 1;
+      renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix();
+    }
+    resize(); window.addEventListener("resize", resize, { passive: true });
+    const clock = new THREE.Clock();
+    function animate() {
+      const elapsed = clock.getElapsedTime();
+      cake.rotation.y = reducedMotion.matches ? -.12 : Math.sin(elapsed * .28) * .16;
+      cake.rotation.x = -.025 + Math.sin(elapsed * .18) * .012;
+      particles.rotation.y = elapsed * .025;
+      cake.children.forEach((child) => { if (child.userData.phase !== undefined) child.scale.y = 1 + Math.sin(elapsed * 5 + child.userData.phase) * .11; });
+      renderer.render(scene, camera); requestAnimationFrame(animate);
+    }
+    animate();
+  } catch (error) {
+    targetStage.dataset.loaded = "error";
+    const fallback = document.createElement("div"); fallback.className = "cake-fallback";
+    fallback.textContent = "La scène 3D n’a pas pu être chargée. Recharge la page pour réessayer.";
+    targetStage.appendChild(fallback);
+    console.warn("Scène 3D indisponible", error);
+  }
+}
+
+initCakeScene(heroCakeCanvas, heroCakeStage);
 </script>
 
 </body>
