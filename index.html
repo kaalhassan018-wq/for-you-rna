@@ -1342,7 +1342,7 @@ section::after {
   display: grid;
   justify-items: center;
   gap: 24px;
-  transition: opacity .45s ease, transform .45s ease;
+  transition: opacity .8s ease, transform .8s cubic-bezier(.22, .61, .36, 1);
 }
 
 .final-gate[hidden] {
@@ -1367,13 +1367,21 @@ section::after {
   color: var(--cream);
   font: 500 19px "Cormorant Garamond", serif;
   cursor: pointer;
-  transition: background .25s ease, color .25s ease, transform .25s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background .35s ease, color .35s ease, transform .35s cubic-bezier(.22, .61, .36, 1), box-shadow .35s ease;
 }
 
 .final-button:hover:not(:disabled) {
   background: var(--gold);
   color: var(--dark);
   transform: translateY(-2px);
+}
+
+.final-button:active:not(:disabled),
+.final-button.is-pressing {
+  transform: scale(.97);
+  box-shadow: 0 0 0 5px #C9A46B20;
 }
 
 .final-button:disabled {
@@ -1386,6 +1394,9 @@ section::after {
 
 .final-reveal {
   visibility: hidden;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .85s ease .18s, transform .85s cubic-bezier(.22, .61, .36, 1) .18s;
 }
 
 .closing.is-revealing .final-gate {
@@ -1396,6 +1407,8 @@ section::after {
 
 .closing.is-revealing .final-reveal {
   visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .final-reveal h2 {
@@ -2541,6 +2554,7 @@ function revealFinalSurprise() {
 
   finalRevealStarted = true;
   const staticEffects = reducedMotion.matches;
+  finalButton.classList.add("is-pressing");
   finalButton.disabled = true;
   finalButton.setAttribute("aria-expanded", "true");
   finalReveal.hidden = false;
@@ -2571,7 +2585,7 @@ function revealFinalSurprise() {
     finalGate.addEventListener("transitionend", (event) => {
       if (event.propertyName === "opacity") finishReveal();
     }, { once: true });
-    setTimeout(finishReveal, 550);
+    setTimeout(finishReveal, 900);
   }
 }
 
